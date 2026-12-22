@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdoptPets — Магазин питомцев Adopt Me!</title>
+  <style>
+    :root { --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --accent: #2563eb; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 0; position: sticky; top: 0; z-index: 10; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 20px; font-weight: 800; }
+    .logo span { color: var(--accent); }
+    .tg-top { background: #eff6ff; color: var(--accent); text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+    .hero { padding: 28px 0 20px; }
+    .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .guarantees { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .g-card { background: var(--surface); border: 1px solid var(--border); padding: 14px; border-radius: 12px; font-size: 14px; }
+    .g-card strong { display: block; margin-bottom: 4px; }
+    .controls { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin: 20px 0; display: flex; flex-direction: column; gap: 12px; }
+    .search-input { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .filter-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .chip { border: 1px solid var(--border); background: var(--bg); padding: 6px 12px; border-radius: 20px; font-size: 13px; cursor: pointer; }
+    .chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-bottom: 40px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .rarity { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; }
+    .r-legendary { background: #fef3c7; color: #b45309; }
+    .r-ultra { background: #f3e8ff; color: #7e22ce; }
+    .r-rare { background: #dbeafe; color: #1d4ed8; }
+    .r-uncommon { background: #dcfce7; color: #15803d; }
+    .badges { display: flex; gap: 4px; }
+    .badge { font-size: 11px; font-weight: 800; color: #fff; padding: 2px 6px; border-radius: 5px; }
+    .b-m { background: #9333ea; }
+    .b-n { background: #16a34a; }
+    .b-f { background: #0284c7; }
+    .b-r { background: #e11d48; }
+    .pet-emoji { font-size: 48px; text-align: center; margin: 12px 0; }
+    .pet-name { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .pet-stock { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 12px; }
+    .price { font-size: 18px; font-weight: 800; }
+    .buy-btn { background: var(--accent); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+    .reviews-section { margin-bottom: 48px; }
+    .section-title { font-size: 22px; font-weight: 800; margin-bottom: 16px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .review-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .review-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .review-text { font-size: 14px; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding: 20px 0; text-align: center; font-size: 13px; color: var(--muted); }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <div class="logo">Adopt<span>Pets</span></div>
+    <a id="headerTgLink" href="#" target="_blank" class="tg-top">Написать в Telegram</a>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>Питомцы Adopt Me! в наличии</h1>
+    <p>Моментальная передача трейдом в игре сразу после оплаты.</p>
+    <div class="guarantees">
+      <div class="g-card"><strong>⚡ Быстрая выдача</strong>Передаём питомца за 5–10 минут после подтверждения.</div>
+      <div class="g-card"><strong>🛡️ Безопасный трейд</strong>Без входа на ваш аккаунт — только прямой обмен в игре.</div>
+      <div class="g-card"><strong>💬 Поддержка 24/7</strong>Всегда на связи в Telegram для вопросов и скриншотов.</div>
+    </div>
+  </section>
+  <section class="controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="Поиск питомца по названию...">
+    <div class="filter-row" id="rarityFilters">
+      <span class="filter-label">Редкость:</span>
+      <button class="chip active" data-rarity="all">Все</button>
+      <button class="chip" data-rarity="Legendary">Legendary</button>
+      <button class="chip" data-rarity="Ultra-Rare">Ultra-Rare</button>
+      <button class="chip" data-rarity="Rare">Rare</button>
+      <button class="chip" data-rarity="Uncommon">Uncommon</button>
+    </div>
+    <div class="filter-row" id="statusFilters">
+      <span class="filter-label">Статус:</span>
+      <button class="chip" data-status="M">Mega Neon (M)</button>
+      <button class="chip" data-status="N">Neon (N)</button>
+      <button class="chip" data-status="F">Fly (F)</button>
+      <button class="chip" data-status="R">Ride (R)</button>
+    </div>
+  </section>
+  <section class="grid" id="petsGrid"></section>
+  <section class="reviews-section">
+    <h2 class="section-title">Отзывы покупателей</h2>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="review-head"><span>Алина К.</span><span>★★★★★</span></div><div class="review-text">Покупала FR Turtle, ответили в телеграме через минуту, сразу провели трейд.</div></div>
+      <div class="review-card"><div class="review-head"><span>Максим_RBX</span><span>★★★★★</span></div><div class="review-text">Брал Neon Unicorn для сестры. Передали без задержек, рекомендую.</div></div>
+      <div class="review-card"><div class="review-head"><span>DashaPlay</span><span>★★★★★</span></div><div class="review-text">Отличные цены и вежливый продавец. Буду брать ещё!</div></div>
+    </div>
+  </section>
+</main>
+<footer><div class="container">Витрина питомцев Adopt Me! • Не является продуктом Roblox Corporation.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
